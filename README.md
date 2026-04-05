@@ -1,28 +1,29 @@
 # Random Number Generator
 
-A simple React application that generates a random number between 1 and 100 when you click a button.
+A simple React app to generate random numbers.
 
 ## Features
 
 - Functional React component
 - `useState` for storing the generated number
 - Generate Random Number button
+- Reset option
+- Dark / Light mode
 - Conditional rendering before the first click
-- Simple responsive styling
 
-## Behavior
+## Tech Used
 
-- Before generating, the app shows: `No number generated yet`
-- Each click creates a new random number
-- The displayed value updates instantly
+- React
+- JavaScript
+- CSS
 
 ## Run Locally
 
 ```bash
 npm install
-npm run dev
+npm start
 ```
 
-## Project Requirement
+## Author
 
-This project was built for the random number generator state and conditional rendering exercise.
+Thiruppathi

@@ -1,47 +1,65 @@
-import { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-function App() {
-  const [number, setNumber] = useState(null);
+function RandomNumberGenerator() {
+  const [num, setNum] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
 
-  const generateRandomNumber = () => {
-    const nextNumber = Math.floor(Math.random() * 100) + 1;
-    setNumber(nextNumber);
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark');
+    } else {
+      document.body.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  const generate = () => {
+    setNum(Math.floor(Math.random() * 100) + 1);
+  };
+
+  const reset = () => {
+    setNum(null);
   };
 
   return (
-    <main className="app-shell">
-      <section className="card">
-        <p className="eyebrow">Project 2</p>
-        <h1>Random Number Generator</h1>
-        <p className="description">
-          Click the button to generate a new random number between 1 and 100.
-        </p>
+    <div className="app-container">
+      <div className="generator-card">
+        <button
+          className="toggle-btn inside"
+          onClick={() => setDarkMode(!darkMode)}
+        >
+          {darkMode ? '☀️' : '🌙'}
+        </button>
 
-        <div className="number-box" aria-live="polite">
-          {number === null ? (
-            <span className="placeholder">No number generated yet</span>
+        <h2 className="title">Random Number Generator</h2>
+        <p className="subtitle">Generate a random number between 1 and 100</p>
+
+        <div className="number-display">
+          {num !== null ? (
+            <span className="random-number">{num}</span>
           ) : (
-            <span className="number">{number}</span>
+            <p className="placeholder-text">No number generated yet</p>
           )}
         </div>
 
-        <button className="generate-button" onClick={generateRandomNumber}>
-          Generate Random Number
-        </button>
+        <div className="btn-row">
+          <button className="btn generate-btn" onClick={generate}>
+            Generate
+          </button>
+
+          <button className="btn reset-btn" onClick={reset} disabled={num === null}>
+            Reset
+          </button>
+        </div>
 
         <p className="project-credit">
           Project by{' '}
-          <a
-            href="https://github.com/Vixcy300"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://github.com/Vixcy300" target="_blank" rel="noreferrer">
             vignesh
           </a>
         </p>
-      </section>
-    </main>
+      </div>
+    </div>
   );
 }
 
-export default App;
+export default RandomNumberGenerator;
