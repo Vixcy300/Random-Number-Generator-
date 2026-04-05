@@ -1,0 +1,7 @@
+- Random Number Generator React project.
+- Use a functional component and `useState` for state.
+- Keep the UI simple, readable, and beginner-friendly.
+- Prefer human-written code over over-engineered patterns.
+- Show a placeholder message before the first number is generated.
+- Use a button to generate a random number from 1 to 100.
+- Keep styling clean and responsive.
